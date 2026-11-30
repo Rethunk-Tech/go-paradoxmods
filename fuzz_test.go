@@ -248,14 +248,15 @@ func FuzzWebImage(f *testing.F) {
 }
 
 func FuzzPathSegment(f *testing.F) {
-	f.Add("cities_skylines_2")
-	f.Add("25faeda9-b17e-4525-a08f-ba219ed13524")
+	f.Add(modGame)
+	f.Add(modName)
 	f.Add("../x")
-	f.Add("..")
 	f.Add(".")
 	f.Add("")
-	f.Add("g?x")
 	f.Add("a b")
+	for _, g := range badGames {
+		f.Add(g)
+	}
 	f.Add("a\nb")
 	f.Add("n%2e%2e")
 	f.Fuzz(func(t *testing.T, s string) {

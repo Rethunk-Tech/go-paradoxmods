@@ -236,6 +236,13 @@ func TestARedirectOffOriginIsRefused(t *testing.T) {
 	}
 }
 
+const (
+	modGame = "cities_skylines_2"
+	modName = "25faeda9-b17e-4525-a08f-ba219ed13524"
+)
+
+var badGames = []string{"..", "g?x", "g#x"}
+
 func TestAddresses(t *testing.T) {
 	t.Parallel()
 	if PageURL("74604") != "https://mods.paradoxplaza.com/mods/74604/Windows" || PageURL("../x") != "" {
@@ -244,20 +251,19 @@ func TestAddresses(t *testing.T) {
 	if !ValidID("74604") || ValidID(" 74604") || ValidID("") || ValidID("1234567890") {
 		t.Fatal("ValidID accepts ids that are no mod id")
 	}
-	const name = "25faeda9-b17e-4525-a08f-ba219ed13524"
-	want := "https://modscontent.paradox-interactive.com/cities_skylines_2/" + name + "/content/sources/" + name + "_40.zip"
-	if got := DownloadURL("cities_skylines_2", name, 40); got != want {
+	want := "https://modscontent.paradox-interactive.com/" + modGame + "/" + modName + "/content/sources/" + modName + "_40.zip"
+	if got := DownloadURL(modGame, modName, 40); got != want {
 		t.Fatalf("DownloadURL = %q", got)
 	}
-	if got := DownloadURL("cities_skylines_2", "../x", 40); got != "" {
+	if got := DownloadURL(modGame, "../x", 40); got != "" {
 		t.Fatalf("DownloadURL climbed out: %q", got)
 	}
-	for _, game := range []string{"..", "g?x", "g#x"} {
-		if got := DownloadURL(game, name, 40); got != "" {
+	for _, game := range badGames {
+		if got := DownloadURL(game, modName, 40); got != "" {
 			t.Errorf("DownloadURL(%q) = %q", game, got)
 		}
 	}
-	if got := DownloadURL("cities_skylines_2", name, 0); got != "" {
+	if got := DownloadURL(modGame, modName, 0); got != "" {
 		t.Fatalf("DownloadURL n=0 = %q", got)
 	}
 }
