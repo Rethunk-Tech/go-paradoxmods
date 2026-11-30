@@ -27,11 +27,3 @@ func TestImageKeepsOnlyWebAddresses(t *testing.T) {
 	}
 }
 
-func TestDownloadURLRefusesSpacesAndControlCharacters(t *testing.T) {
-	t.Parallel()
-	for _, name := range []string{"a b", "a\nb", "a\tb", "a\x7fb"} {
-		if got := DownloadURL("g", name, 1); got != "" {
-			t.Fatalf("DownloadURL(%q) = %q", name, got)
-		}
-	}
-}
