@@ -26,4 +26,3 @@ func TestImageKeepsOnlyWebAddresses(t *testing.T) {
 		t.Fatalf("listing image = %q, err = %v", list.Mods[0].Image, err)
 	}
 }
-
