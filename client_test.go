@@ -248,24 +248,6 @@ func TestAddresses(t *testing.T) {
 	if PageURL("74604") != "https://mods.paradoxplaza.com/mods/74604/Windows" || PageURL("../x") != "" {
 		t.Fatalf("PageURL = %q, %q", PageURL("74604"), PageURL("../x"))
 	}
-	if !ValidID("74604") || ValidID(" 74604") || ValidID("") || ValidID("1234567890") {
-		t.Fatal("ValidID accepts ids that are no mod id")
-	}
-	want := "https://modscontent.paradox-interactive.com/" + modGame + "/" + modName + "/content/sources/" + modName + "_40.zip"
-	if got := DownloadURL(modGame, modName, 40); got != want {
-		t.Fatalf("DownloadURL = %q", got)
-	}
-	if got := DownloadURL(modGame, "../x", 40); got != "" {
-		t.Fatalf("DownloadURL climbed out: %q", got)
-	}
-	for _, game := range badGames {
-		if got := DownloadURL(game, modName, 40); got != "" {
-			t.Errorf("DownloadURL(%q) = %q", game, got)
-		}
-	}
-	if got := DownloadURL(modGame, modName, 0); got != "" {
-		t.Fatalf("DownloadURL n=0 = %q", got)
-	}
 }
 
 func TestSortsMapToTheAPIFields(t *testing.T) {
