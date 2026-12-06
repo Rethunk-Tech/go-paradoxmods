@@ -4,11 +4,6 @@
 its download address. Mod managers and launchers import it; it imports no consumer package, and never learns what a
 caller does with an answer.
 
-## Gate
-
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
-
 ## Shape
 
 - **`Client.do` is the only path to the network.** It sets the timeout, the cap, the redirect policy and the decoding,
