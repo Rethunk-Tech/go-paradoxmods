@@ -6,6 +6,12 @@ Notable changes to `go-paradoxmods`. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-14
+
+### Changed
+
+- Dependencies updated (go-httpkit v0.3.3, go-safefs v0.10.1).
+
 ## [0.1.1] - 2026-11-21
 
 ### Changed
